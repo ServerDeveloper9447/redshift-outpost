@@ -1,0 +1,271 @@
+name: Build and Release Redshift Outpost
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+env:
+  EXPORT_NAME: Redshift-Outpost
+  ITCH_USER: serverdeveloper9447
+  ITCH_GAME: redshift-outpost
+
+jobs:
+  export-desktop:
+    name: Export (${{ matrix.id }})
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: windows-x86_32
+            preset: "Windows Desktop"
+            arch: "x86_32"
+            ext: ".exe"
+          - id: windows-x86_64
+            preset: "Windows Desktop"
+            arch: "x86_64"
+            ext: ".exe"
+          - id: windows-arm64
+            preset: "Windows Desktop"
+            arch: "arm64"
+            ext: ".exe"
+          - id: linux-x86_32
+            preset: "Linux"
+            arch: "x86_32"
+            ext: ".x86_32"
+          - id: linux-x86_64
+            preset: "Linux"
+            arch: "x86_64"
+            ext: ".x86_64"
+          - id: linux-arm32
+            preset: "Linux"
+            arch: "arm32"
+            ext: ".arm32"
+          - id: linux-arm64
+            preset: "Linux"
+            arch: "arm64"
+            ext: ".arm64"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Link Godot templates and settings
+        run: |
+          mkdir -p /github/home/.local/share /github/home/.config
+          ln -sfn /root/.local/share/godot /github/home/.local/share/godot
+          ln -sfn /root/.config/godot /github/home/.config/godot
+
+      - name: Configure desktop architecture
+        run: |
+          awk -v target="${{ matrix.preset }}" -v arch="${{ matrix.arch }}" '
+            /^\[preset\.[0-9]+\]$/ {
+              if (in_target && !replaced) print "binary_format/architecture=\"" arch "\""
+              in_target = 0
+              replaced = 0
+            }
+            $0 == "name=\"" target "\"" { in_target = 1 }
+            in_target && /^binary_format\/architecture=/ {
+              print "binary_format/architecture=\"" arch "\""
+              replaced = 1
+              next
+            }
+            { print }
+            END {
+              if (in_target && !replaced) print "binary_format/architecture=\"" arch "\""
+            }
+          ' export_presets.cfg > export_presets.cfg.tmp && mv export_presets.cfg.tmp export_presets.cfg
+
+      - name: Build ${{ matrix.id }}
+        run: |
+          mkdir -p build/${{ matrix.id }}
+          godot --headless --verbose --export-release "${{ matrix.preset }}" "build/${{ matrix.id }}/${EXPORT_NAME}-${{ matrix.id }}${{ matrix.ext }}"
+
+      - name: Package archive
+        run: |
+          cd build/${{ matrix.id }}
+          zip -r ../../${EXPORT_NAME}-${{ matrix.id }}.zip .
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.id }}
+          path: ${{ env.EXPORT_NAME }}-${{ matrix.id }}.zip
+
+  export-android:
+    name: Export Android (${{ matrix.arch }})
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm32
+            v7a: "true"
+            v8a: "false"
+            x86: "false"
+            x86_64: "false"
+          - arch: arm64
+            v7a: "false"
+            v8a: "true"
+            x86: "false"
+            x86_64: "false"
+          - arch: x86_32
+            v7a: "false"
+            v8a: "false"
+            x86: "true"
+            x86_64: "false"
+          - arch: x86_64
+            v7a: "false"
+            v8a: "false"
+            x86: "false"
+            x86_64: "true"
+          - arch: universal
+            v7a: "true"
+            v8a: "true"
+            x86: "true"
+            x86_64: "true"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Link Godot templates and settings
+        run: |
+          mkdir -p /github/home/.local/share /github/home/.config
+          ln -sfn /root/.local/share/godot /github/home/.local/share/godot
+          ln -sfn /root/.config/godot /github/home/.config/godot
+
+      - name: Configure Android keystore and ABI
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$GITHUB_WORKSPACE/release.keystore"
+
+          PRESET_IDX=$(awk '/^\[preset\.[0-9]+\]$/ { idx=$0; gsub(/[^0-9]/, "", idx) } $0 == "name=\"Android\"" { print idx; exit }' export_presets.cfg)
+          PRESET_IDX=${PRESET_IDX:-2}
+
+          mkdir -p .godot
+          cat <<EOF > .godot/export_credentials.cfg
+          [preset.${PRESET_IDX}]
+
+          script_encryption_key=""
+
+          [preset.${PRESET_IDX}.options]
+
+          keystore/release="$GITHUB_WORKSPACE/release.keystore"
+          keystore/release_user="${{ secrets.ANDROID_KEYSTORE_USER }}"
+          keystore/release_password="${{ secrets.ANDROID_KEYSTORE_PASS }}"
+          EOF
+
+          awk -v path="$GITHUB_WORKSPACE/release.keystore" -v user="${{ secrets.ANDROID_KEYSTORE_USER }}" -v pass="${{ secrets.ANDROID_KEYSTORE_PASS }}" '
+            /^\[preset\.[0-9]+\]$/ {
+              if (in_android) {
+                if (!has_rel) print "keystore/release=\"" path "\""
+                if (!has_usr) print "keystore/release_user=\"" user "\""
+                if (!has_pwd) print "keystore/release_password=\"" pass "\""
+              }
+              in_android = 0; has_rel = 0; has_usr = 0; has_pwd = 0
+            }
+            $0 == "name=\"Android\"" { in_android = 1 }
+            in_android && /^keystore\/release=/ { print "keystore/release=\"" path "\""; has_rel = 1; next }
+            in_android && /^keystore\/release_user=/ { print "keystore/release_user=\"" user "\""; has_usr = 1; next }
+            in_android && /^keystore\/release_password=/ { print "keystore/release_password=\"" pass "\""; has_pwd = 1; next }
+            { print }
+            END {
+              if (in_android) {
+                if (!has_rel) print "keystore/release=\"" path "\""
+                if (!has_usr) print "keystore/release_user=\"" user "\""
+                if (!has_pwd) print "keystore/release_password=\"" pass "\""
+              }
+            }
+          ' export_presets.cfg > export_presets.cfg.tmp && mv export_presets.cfg.tmp export_presets.cfg
+
+          for kv in \
+            "architectures/armeabi-v7a=${{ matrix.v7a }}" \
+            "architectures/arm64-v8a=${{ matrix.v8a }}" \
+            "architectures/x86=${{ matrix.x86 }}" \
+            "architectures/x86_64=${{ matrix.x86_64 }}"; do
+            key="${kv%%=*}"
+            if grep -q "^${key}=" export_presets.cfg; then
+              sed -i "s|^${key}=.*|${kv}|g" export_presets.cfg
+            else
+              echo "${kv}" >> export_presets.cfg
+            fi
+          done
+
+      - name: Build Android (${{ matrix.arch }})
+        run: |
+          godot --headless --verbose --export-release "Android" "${EXPORT_NAME}-android-${{ matrix.arch }}.apk"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ matrix.arch }}
+          path: ${{ env.EXPORT_NAME }}-android-${{ matrix.arch }}.apk
+
+  release:
+    name: Create GitHub Release
+    needs: [export-desktop, export-android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Redshift Outpost ${{ github.ref_name }}"
+          files: artifacts/*
+          generate_release_notes: true
+
+  publish-itch:
+    name: Upload to itch.io
+    needs: [export-desktop, export-android]
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Install Butler
+        run: |
+          curl -L -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip butler.zip
+          chmod +x butler
+          sudo mv butler /usr/local/bin/butler
+
+      - name: Push builds to itch.io
+        run: |
+          TARGET="${ITCH_USER}/${ITCH_GAME}"
+          VERSION="${GITHUB_REF_NAME#v}"
+
+          butler push artifacts/${EXPORT_NAME}-windows-x86_64.zip "$TARGET:windows-x64" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-windows-x86_32.zip "$TARGET:windows-x86" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-windows-arm64.zip "$TARGET:windows-arm64" --userversion "$VERSION"
+
+          butler push artifacts/${EXPORT_NAME}-linux-x86_64.zip "$TARGET:linux-x64" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-linux-x86_32.zip "$TARGET:linux-x86" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-linux-arm64.zip "$TARGET:linux-arm64" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-linux-arm32.zip "$TARGET:linux-arm32" --userversion "$VERSION"
+
+          butler push artifacts/${EXPORT_NAME}-android-universal.apk "$TARGET:android-universal" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-android-arm64.apk "$TARGET:android-arm64" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-android-arm32.apk "$TARGET:android-arm32" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-android-x86_64.apk "$TARGET:android-x64" --userversion "$VERSION"
+          butler push artifacts/${EXPORT_NAME}-android-x86_32.apk "$TARGET:android-x86" --userversion "$VERSION"

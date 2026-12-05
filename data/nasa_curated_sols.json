@@ -1,0 +1,626 @@
+{
+  "mission_title": "Redshift Outpost: 10-Sol Mission Trainer",
+  "challenge": "2026 NASA Space Apps Challenge",
+  "target_audience": "Junior Astronauts (Ages 7-12)",
+  "curator": "NASA Space Apps & Open Data Archives (DONKI, REMS, InSight, OSDR)",
+  "sols": [
+    {
+      "sol": 1,
+      "title": "Sol 1: Dust Devil on the Horizon",
+      "nasa_source": "NASA Curiosity REMS Archive (Gale Crater Meteorological Station)",
+      "badge": "WEATHER ALERT",
+      "hazard_type": "dust_devil",
+      "briefing": "Welcome to Mars, Commander! Curiosity rover atmospheric sensors detect towering dust devils spinning across the plains at 25 km/h. Fine Martian regolith is coating our solar arrays, dropping power generation by 20%. How will your crew respond?",
+      "science_fact": "Mars has thousands of dust devils every Sol! They are giant spinning whirlpools of hot air that suck fine red dust hundreds of meters into the thin atmosphere.",
+      "visual_state": "dusty_sky",
+      "vocab": [
+        {
+          "term": "Sol",
+          "simple_definition": "A day on Mars. It lasts 24 hours, 39 minutes, and 35 seconds—just a little longer than an Earth day!"
+        },
+        {
+          "term": "Regolith",
+          "simple_definition": "The layer of powdery rust-red dust, crushed stone, and volcanic rocks covering Mars' surface."
+        },
+        {
+          "term": "Solar Array",
+          "simple_definition": "Large panels that convert Martian sunlight directly into electrical energy for our habitat."
+        }
+      ],
+      "choices": [
+        {
+          "id": "vibrate_panels",
+          "title": "Run Ultrasonic Panel Shakers",
+          "description": "Activate piezoelectric vibrators to shake off the dust. Restores solar efficiency, but uses heavy generator power.",
+          "deltas": {
+            "power": -20,
+            "oxygen": 5,
+            "shielding": 0,
+            "science": 10
+          },
+          "feedback": "The high-frequency buzz vibrated 90% of the red dust away! Solar power restored, but battery levels took an immediate hit.",
+          "tradeoff": "Power spent to regain clean solar panel efficiency."
+        },
+        {
+          "id": "divert_oxygen_blowers",
+          "title": "Blast Compressed Air from Habitat Recyclers",
+          "description": "Vent pressurized habitat gas canisters across panels. Saves electrical battery power, but consumes stored breathing gas.",
+          "deltas": {
+            "power": 5,
+            "oxygen": -20,
+            "shielding": 5,
+            "science": 5
+          },
+          "feedback": "Whoosh! Compressed gas blew the dust clear, but habitat oxygen reserves dropped noticeably.",
+          "tradeoff": "Saved precious electrical power at the cost of life-support oxygen."
+        },
+        {
+          "id": "study_dust_devil",
+          "title": "Deploy Weather Drone into the Vortex",
+          "description": "Fly an automated drone directly into the dust devil to measure electrostatic electric fields for science, leaving panels dusty.",
+          "deltas": {
+            "power": -15,
+            "oxygen": -10,
+            "shielding": -5,
+            "science": 35
+          },
+          "feedback": "Spectacular telemetry! The drone captured high-voltage electrical charges inside the dust vortex. Great science, but outpost reserves dwindled.",
+          "tradeoff": "Valuable scientific discovery gained while straining power and oxygen."
+        }
+      ]
+    },
+    {
+      "sol": 2,
+      "title": "Sol 2: Deep Space Cold Snap",
+      "nasa_source": "NASA InSight Mars Lander Heat Flow Archive (Elysium Planitia)",
+      "badge": "TEMPERATURE PLUNGE",
+      "hazard_type": "extreme_cold",
+      "briefing": "Nighttime temperatures are plummeting to -95°C (-139°F)! InSight temperature sensors warn that water recycling pipes in the outer habitat wall could freeze solid. We need thermal energy immediately.",
+      "science_fact": "Mars has a super-thin atmosphere (less than 1% of Earth's air), so it cannot hold heat. When the sun sets, temperatures plunge dramatically!",
+      "visual_state": "frost_glow",
+      "vocab": [
+        {
+          "term": "Sub-Zero",
+          "simple_definition": "Temperatures well below freezing (0°C / 32°F). On Mars, it gets cold enough to turn carbon dioxide air into dry ice!"
+        },
+        {
+          "term": "ECLSS",
+          "simple_definition": "Environmental Control and Life Support System—the high-tech machines keeping astronauts breathing, warm, and hydrated."
+        }
+      ],
+      "choices": [
+        {
+          "id": "engage_electric_heaters",
+          "title": "Crank Up Electric Wall Heaters",
+          "description": "Route maximum battery current into the habitat wall heating coils to keep water recycling at 100%.",
+          "deltas": {
+            "power": -30,
+            "oxygen": 10,
+            "shielding": 5,
+            "science": 0
+          },
+          "feedback": "Pipes stayed toasty and water flowed freely, but the heating coils drained our power reserves fast.",
+          "tradeoff": "Life support protected by sacrificing major battery power."
+        },
+        {
+          "id": "conserve_and_insulate",
+          "title": "Insulate with Aerogel & Throttle Airflow",
+          "description": "Seal inner bulkhead air ducts and deploy aerogel blankets. Saves battery power, but reduces fresh oxygen circulation.",
+          "deltas": {
+            "power": 5,
+            "oxygen": -25,
+            "shielding": 0,
+            "science": 5
+          },
+          "feedback": "The aerogel held the warmth, but the crew reported sluggish breathing from reduced air cycling.",
+          "tradeoff": "Preserved outpost power, but oxygen levels dropped."
+        },
+        {
+          "id": "geothermal_probe",
+          "title": "Fire Subsurface Thermal Probe for Science",
+          "description": "Use power to hammer a geothermal sensor deep into Martian permafrost to measure ground heat conductivity.",
+          "deltas": {
+            "power": -25,
+            "oxygen": -10,
+            "shielding": -5,
+            "science": 40
+          },
+          "feedback": "Ground probe returned groundbreaking data on Martian soil thermal inertia! But systems ran cold overnight.",
+          "tradeoff": "Major science discovery at the cost of both heating power and life support comfort."
+        }
+      ]
+    },
+    {
+      "sol": 3,
+      "title": "Sol 3: Class-M Solar Flare Warning",
+      "nasa_source": "NASA DONKI Space Weather Database (Flare Event M2.1)",
+      "badge": "SOLAR EVENT",
+      "hazard_type": "solar_flare",
+      "briefing": "NASA's DONKI space weather satellites detected an M-Class Solar Flare erupting from Sunspot Region 3615! Energetic X-rays and proton radiation will hit Mars in 4 hours. Mars has no global magnetic field to shield us!",
+      "science_fact": "Earth has a protective magnetic bubble (magnetosphere), but Mars lost its global magnetic shield billions of years ago. Astronauts on Mars need active shields or thick regolith walls!",
+      "visual_state": "radiation_storm",
+      "vocab": [
+        {
+          "term": "Solar Flare",
+          "simple_definition": "An intense burst of high-energy light and radiation exploding from magnetic storms on the surface of the Sun."
+        },
+        {
+          "term": "DONKI",
+          "simple_definition": "NASA's Space Weather Database Of Notifications, Knowledge, Information—tracks solar storms in real time across the Solar System."
+        },
+        {
+          "term": "mSv (Millisievert)",
+          "simple_definition": "A unit used by space doctors to measure the biological dose of radiation absorbed by an astronaut's body."
+        }
+      ],
+      "choices": [
+        {
+          "id": "power_magnetic_shield",
+          "title": "Charge Superconducting Magnetic Shield",
+          "description": "Energize electromagnetic coils around the outpost dome to deflect charged solar particles away from the crew.",
+          "deltas": {
+            "power": -35,
+            "oxygen": -5,
+            "shielding": 35,
+            "science": 10
+          },
+          "feedback": "The magnetic shield deflected the radiation storm in a shimmering artificial aurora! Shielding held strong, but power gauges dipped into the yellow.",
+          "tradeoff": "Maximum crew protection achieved by exhausting massive electrical power."
+        },
+        {
+          "id": "water_jacket_bunker",
+          "title": "Retreat to Water-Wall Storm Bunker",
+          "description": "Move the crew into the central habitat bunker shielded by recycled wastewater tanks. Conserves power, but pauses greenhouse oxygen.",
+          "deltas": {
+            "power": 10,
+            "oxygen": -30,
+            "shielding": 20,
+            "science": 0
+          },
+          "feedback": "Dense water molecules absorbed the incoming protons safely, but cramped bunker conditions choked oxygen generation.",
+          "tradeoff": "Saved power and protected crew health, but oxygen levels suffered."
+        },
+        {
+          "id": "radiation_spectrometry",
+          "title": "Expose Exterior Spectrometers to the Storm",
+          "description": "Keep outer sensor pods energized to measure real-time cosmic radiation spectra for NASA researchers.",
+          "deltas": {
+            "power": -20,
+            "oxygen": -15,
+            "shielding": -20,
+            "science": 50
+          },
+          "feedback": "NASA scientists received unprecedented data on solar proton flux! However, crew dosimeters recorded an uncomfortable radiation spike.",
+          "tradeoff": "Record-breaking science points at direct risk to crew shielding and health."
+        }
+      ]
+    },
+    {
+      "sol": 4,
+      "title": "Sol 4: Coronal Mass Ejection Impact",
+      "nasa_source": "NASA DONKI CME Database (Coronal Mass Ejection Archive)",
+      "badge": "CORONAL MASS EJECTION",
+      "hazard_type": "cme_impact",
+      "briefing": "Following yesterday's flare, a massive Coronal Mass Ejection (CME)—a cloud of billions of tons of magnetized solar plasma traveling at 2 million km/h—is sweeping past Mars! Electromagnetic induction is inducing eddy currents in our antenna mast.",
+      "science_fact": "A CME is like a solar cannonball! It can take 2 to 3 days to travel from the Sun to Mars, creating electromagnetic chaos and radiation hazards for spacecraft.",
+      "visual_state": "cme_plasma",
+      "vocab": [
+        {
+          "term": "CME",
+          "simple_definition": "Coronal Mass Ejection—a massive bubble of solar plasma and magnetic field blasted out into space by the Sun."
+        },
+        {
+          "term": "Plasma",
+          "simple_definition": "The fourth state of matter: superheated gas made of electrically charged ions and free electrons."
+        }
+      ],
+      "choices": [
+        {
+          "id": "ground_systems_faraday",
+          "title": "Route Power into Subsurface Grounding Rods",
+          "description": "Dump excess induced current into deep Martian bedrock and reinforce habitat electromagnetic shielding.",
+          "deltas": {
+            "power": -25,
+            "oxygen": 5,
+            "shielding": 30,
+            "science": 5
+          },
+          "feedback": "Grounding systems successfully absorbed the plasma strike without frying delicate microcircuits. Outpost shielding maintained integrity!",
+          "tradeoff": "Shielding preserved through an intentional power dump."
+        },
+        {
+          "id": "harvest_plasma_energy",
+          "title": "Attempt Experimental Plasma Induction Harvesting",
+          "description": "Use antenna coils to capture energy from the passing plasma wave to recharge batteries, risking shielding stability.",
+          "deltas": {
+            "power": 30,
+            "oxygen": -10,
+            "shielding": -30,
+            "science": 25
+          },
+          "feedback": "Wild success! The induction coils channeled surge power into the habitat grid, but electromagnetic noise temporarily disrupted shield emitters.",
+          "tradeoff": "Huge battery recharge, but shielding took a heavy beating."
+        },
+        {
+          "id": "eclss_boost_scrubbing",
+          "title": "Lock Down and Focus Power on ECLSS Scrubbers",
+          "description": "Isolate life support from the electrical grid surges, guaranteeing 100% clean breathable air for the crew.",
+          "deltas": {
+            "power": -15,
+            "oxygen": 30,
+            "shielding": -15,
+            "science": 0
+          },
+          "feedback": "Air scrubbers ran crystal clear! Crew breathing comfort peaked, but unshielded sensor bays received radiation noise.",
+          "tradeoff": "Oxygen fortified while shielding protection lagged behind."
+        }
+      ]
+    },
+    {
+      "sol": 5,
+      "title": "Sol 5: Mars-Earth Communications Conjunction",
+      "nasa_source": "NASA Deep Space Network (JPL Mars Telemetry Archives)",
+      "badge": "SIGNAL DELAY: 22 MIN",
+      "hazard_type": "comms_delay",
+      "briefing": "Mars and Earth orbital alignments have extended the one-way radio signal travel time to 22 minutes! Earth Mission Control cannot help in real time. An automated life-support sensor reports an anomaly in the primary Sabatier reactor.",
+      "science_fact": "Radio waves travel at the speed of light (300,000 km/s), but space is so vast that messages between Earth and Mars take anywhere from 4 to 24 minutes each way!",
+      "visual_state": "comms_silent",
+      "vocab": [
+        {
+          "term": "Communications Delay",
+          "simple_definition": "The lag time required for light and radio waves to cross tens of millions of kilometers between Earth and Mars."
+        },
+        {
+          "term": "Sabatier Reactor",
+          "simple_definition": "A chemical machine that combines carbon dioxide exhaled by astronauts with hydrogen to make drinkable water and methane rocket fuel!"
+        }
+      ],
+      "choices": [
+        {
+          "id": "autonomous_eclss_reboot",
+          "title": "Run Autonomous AI Diagnostic & Rebuild",
+          "description": "Trust the outpost on-board computer to recalculate reactor catalysts without waiting for Earth advice.",
+          "deltas": {
+            "power": -20,
+            "oxygen": 25,
+            "shielding": -5,
+            "science": 10
+          },
+          "feedback": "The autonomous diagnostic found a stuck valve and calibrated the catalyst bed. Oxygen generation surged back to normal!",
+          "tradeoff": "Life support restored at the expense of computer processing power."
+        },
+        {
+          "id": "conserve_power_await_earth",
+          "title": "Put Reactor in Standby & Wait for Earth Packet",
+          "description": "Hibernate high-draw reactor heaters and wait 44 minutes for NASA engineers on Earth to verify telemetry.",
+          "deltas": {
+            "power": 15,
+            "oxygen": -25,
+            "shielding": 5,
+            "science": 0
+          },
+          "feedback": "Earth's instructions finally arrived safely. Batteries stayed full, but the crew had to breathe reserve bottled oxygen during the delay.",
+          "tradeoff": "Preserved outpost power while oxygen supply decreased."
+        },
+        {
+          "id": "quantum_radio_experiment",
+          "title": "Boost Antenna Array to Broadcast Deep Space Telemetry",
+          "description": "Pump high-frequency power through the microwave dish to beam back experimental atmospheric data to NASA DSN.",
+          "deltas": {
+            "power": -25,
+            "oxygen": -15,
+            "shielding": 0,
+            "science": 45
+          },
+          "feedback": "Signals cut cleanly through solar interference! Deep Space Network logged flawless science telemetry at JPL.",
+          "tradeoff": "Earned major NASA science points, but power and oxygen reserves both dipped."
+        }
+      ]
+    },
+    {
+      "sol": 6,
+      "title": "Sol 6: Subsurface Glacial Ice Discovery",
+      "nasa_source": "NASA Mars Reconnaissance Orbiter (SHARAD Ground-Penetrating Radar)",
+      "badge": "RESOURCE DISCOVERY",
+      "hazard_type": "ice_quarry",
+      "briefing": "SHARAD orbital radar has pinpointed a pure water-ice glacier just 1.5 meters beneath the outpost regolith! Extracting it could replenish our life-support water and oxygen for months, but drilling through frozen permafrost is energy-intensive.",
+      "science_fact": "Scientists used ground-penetrating radar on NASA's MRO satellite to discover massive underground glaciers on Mars—some sheets of ice are hundreds of meters thick!",
+      "visual_state": "subsurface_sonar",
+      "vocab": [
+        {
+          "term": "SHARAD",
+          "simple_definition": "Shallow Radar—an instrument on the Mars Reconnaissance Orbiter that beams radio waves underground to map buried ice layers."
+        },
+        {
+          "term": "Permafrost",
+          "simple_definition": "Ground, dirt, or rock that remains frozen solid below 0°C for years at a time."
+        }
+      ],
+      "choices": [
+        {
+          "id": "steam_drill_extraction",
+          "title": "Deploy Thermal Subsurface Steam Drill",
+          "description": "Melt and pump subsurface water directly into our closed-loop electrolysis tanks to make fresh oxygen.",
+          "deltas": {
+            "power": -30,
+            "oxygen": 35,
+            "shielding": 0,
+            "science": 15
+          },
+          "feedback": "Pristine Martian ice water gushed into the electrolysis unit, generating pure breathing oxygen! The thermal drill consumed significant power.",
+          "tradeoff": "Major boost to oxygen at the cost of high electrical drill power."
+        },
+        {
+          "id": "scientific_core_sampling",
+          "title": "Extract Preserved Ancient Ice Cores for NASA OSDR",
+          "description": "Carefully extract intact cylindrical ice cylinders to test for ancient Martian microbes and climate history.",
+          "deltas": {
+            "power": -20,
+            "oxygen": -10,
+            "shielding": 5,
+            "science": 55
+          },
+          "feedback": "A treasure trove for astrobiologists! The ice cores contain bubbles of atmosphere trapped 3 billion years ago. Incredible science value!",
+          "tradeoff": "Massive scientific breakthrough, but drained power without replenishing oxygen."
+        },
+        {
+          "id": "passive_solar_melt",
+          "title": "Erect Reflective Mirrors for Slow Solar Melting",
+          "description": "Angle lightweight solar mirrors over the excavation trench to gently melt ice over several days without draining batteries.",
+          "deltas": {
+            "power": 10,
+            "oxygen": 5,
+            "shielding": -15,
+            "science": 10
+          },
+          "feedback": "Clever low-energy engineering! A steady trickle of water melted into tanks, but workers exposed themselves to ambient radiation outside.",
+          "tradeoff": "Preserved power and yielded modest oxygen, but degraded shield readiness."
+        }
+      ]
+    },
+    {
+      "sol": 7,
+      "title": "Sol 7: Regional Dust Storm Inversion",
+      "nasa_source": "NASA Mars Climate Sounder (MCS Atmospheric Temperature & Opacity)",
+      "badge": "SKY OBSCURATION: 78%",
+      "hazard_type": "dust_storm_major",
+      "briefing": "A massive regional dust storm has swept across the hemisphere! Mars Climate Sounder data shows atmospheric opacity (tau) soaring to 3.2. Solar panels are down to 25% illumination. The outpost must survive on battery reserves.",
+      "science_fact": "Martian dust storms can grow so large that they wrap completely around the planet, turning the daytime sky dark as twilight for weeks at a time!",
+      "visual_state": "dark_storm_sky",
+      "vocab": [
+        {
+          "term": "Atmospheric Opacity (Tau)",
+          "simple_definition": "A measurement of how murky or dusty the sky is. High tau means sunlight cannot reach the ground."
+        },
+        {
+          "term": "Kilopower / RTG",
+          "simple_definition": "A small space nuclear reactor or heat generator that makes electricity continuously without needing sunlight."
+        }
+      ],
+      "choices": [
+        {
+          "id": "switch_to_rtg_hibernate",
+          "title": "Switch to RTG Backup & Hibernate Science Labs",
+          "description": "Shut down rover telemetry, computers, and science racks; keep only habitat air and life support energized.",
+          "deltas": {
+            "power": 15,
+            "oxygen": 10,
+            "shielding": -15,
+            "science": 0
+          },
+          "feedback": "Habitat quieted down into whisper mode. Essential life support hummed smoothly on RTG power while the dust storm howled outside.",
+          "tradeoff": "Safe resource conservation, but outer shielding sensors remained dormant."
+        },
+        {
+          "id": "deploy_wind_turbines",
+          "title": "Deploy Experimental Low-Density Wind Turbines",
+          "description": "Unfurl wide carbon-fiber turbine blades to capture kinetic power from 80 km/h Martian storm winds.",
+          "deltas": {
+            "power": 25,
+            "oxygen": -20,
+            "shielding": -10,
+            "science": 15
+          },
+          "feedback": "The thin air made turbines work hard, but they pumped 3 kilowatts into the battery banks! Cabin crew worked long shifts maintaining them.",
+          "tradeoff": "Gained vital electrical power in the dark, but exhausted crew oxygen reserves."
+        },
+        {
+          "id": "dust_sensor_network",
+          "title": "Keep Atmospheric LiDAR Active for NASA Climate Study",
+          "description": "Fire laser beams into the storm clouds to measure aerosol grain sizes for global Mars weather modeling.",
+          "deltas": {
+            "power": -30,
+            "oxygen": -15,
+            "shielding": 0,
+            "science": 60
+          },
+          "feedback": "World-class climate data beamed to Earth! The LiDAR mapped particle suspension heights, but the batteries are nearly exhausted.",
+          "tradeoff": "Extraordinary science points achieved at steep power and oxygen costs."
+        }
+      ]
+    },
+    {
+      "sol": 8,
+      "title": "Sol 8: Micrometeorite Orbital Debris Swarm",
+      "nasa_source": "NASA InSight SEIS Seismometer Archive (Meteoroid Impact Detection)",
+      "badge": "KINETIC HAZARD",
+      "hazard_type": "micrometeorites",
+      "briefing": "Mars is passing through the debris trail of Comet 2013 A1! InSight seismic sensors have recorded 14 ground impacts nearby. Hypervelocity dust grains (traveling at 50 km/s) threaten to puncture solar arrays and habitat outer pressure shells.",
+      "science_fact": "Because Mars has a very thin atmosphere, small space rocks do not burn up as easily as they do on Earth. They streak all the way to the ground!",
+      "visual_state": "meteor_trails",
+      "vocab": [
+        {
+          "term": "Micrometeorite",
+          "simple_definition": "A tiny speck of space dust or rock traveling at tens of thousands of kilometers per hour that packs the punch of a bullet!"
+        },
+        {
+          "term": "Whipple Shield",
+          "simple_definition": "Multi-layer spaced bumper armor that shatters incoming high-speed space pebbles before they can puncture an astronaut habitat."
+        }
+      ],
+      "choices": [
+        {
+          "id": "deploy_whipple_shields",
+          "title": "Extend Kevlar Whipple Bumper Shields",
+          "description": "Deploy motorized armor shields over the central habitat dome and delicate greenhouse windows.",
+          "deltas": {
+            "power": -25,
+            "oxygen": 0,
+            "shielding": 35,
+            "science": 5
+          },
+          "feedback": "Pings and clatters echoed as space pebbles harmlessly vaporized against the outer Whipple bumper! Habitat integrity is 100%.",
+          "tradeoff": "Dome safety and shielding reinforced by drawing battery motorized power."
+        },
+        {
+          "id": "seal_airlocks_conserve",
+          "title": "Depressurize Outer Air Locks & Route Gas Inward",
+          "description": "Pump air from outer hallways into deep storage spheres to prevent sudden decompression if an outer wall is nicked.",
+          "deltas": {
+            "power": 10,
+            "oxygen": 20,
+            "shielding": -20,
+            "science": 0
+          },
+          "feedback": "Smart preventative action! Oxygen was locked away safely in reinforced tanks, but exposed exterior panels sustained surface pitting.",
+          "tradeoff": "Preserved breathable oxygen, but exterior shield strength was degraded."
+        },
+        {
+          "id": "seismic_impact_array",
+          "title": "Calibrate Geophone Array to Pinpoint Impact Craters",
+          "description": "Use acoustic sensors across the regolith to triangulate impact shockwaves and discover fresh space mineral fragments.",
+          "deltas": {
+            "power": -15,
+            "oxygen": -15,
+            "shielding": -10,
+            "science": 50
+          },
+          "feedback": "Acoustic seismology triangulation located a fresh 2-meter impact crater 400m away containing rare nickel-iron meteoric fragments!",
+          "tradeoff": "High science points gained, but minor micro-punctures lowered outpost shielding."
+        }
+      ]
+    },
+    {
+      "sol": 9,
+      "title": "Sol 9: Bioreactor Algae Culture Crisis",
+      "nasa_source": "NASA OSDR (Open Science Data Repository - Space Flight Life Sciences)",
+      "badge": "ECLSS BIO-SYSTEMS",
+      "hazard_type": "bioreactor_algae",
+      "briefing": "NASA OSDR space biology telemetry alerts us: our Chlorella micro-algae photobioreactors—which convert astronaut CO2 into fresh oxygen—are suffering from nutrient depletion and lighting fluctuations. Oxygen output is fluctuating wildly!",
+      "science_fact": "NASA tests closed-loop bioreactors where microscopic green algae eat exhaled carbon dioxide and produce pure oxygen and nutritious protein for astronauts!",
+      "visual_state": "greenhouse_algae",
+      "vocab": [
+        {
+          "term": "Photobioreactor",
+          "simple_definition": "A clear tank filled with illuminated water and live micro-organisms (like algae) that generate oxygen through photosynthesis."
+        },
+        {
+          "term": "Closed-Loop Life Support",
+          "simple_definition": "A system where nothing is wasted: astronaut breath, water, and waste are 100% recycled back into air, water, and food."
+        }
+      ],
+      "choices": [
+        {
+          "id": "full_spectrum_led_blast",
+          "title": "Activate High-Intensity Growth LED Arrays",
+          "description": "Pump maximum electrical illumination through the bioreactor tubes and inject hydroponic mineral salts.",
+          "deltas": {
+            "power": -30,
+            "oxygen": 35,
+            "shielding": -5,
+            "science": 15
+          },
+          "feedback": "The algae bloomed into vibrant emerald green! Photosynthesis skyrocketed, flooding the habitat ducts with crisp, sweet oxygen.",
+          "tradeoff": "Oxygen dramatically replenished, but grow-lights pulled heavy electrical power."
+        },
+        {
+          "id": "chemical_oxygen_candles",
+          "title": "Burn Emergency Sodium Chlorate Oxygen Canisters",
+          "description": "Ignite solid chemical oxygen generators to bypass the bioreactor without consuming electrical battery energy.",
+          "deltas": {
+            "power": 15,
+            "oxygen": 15,
+            "shielding": -25,
+            "science": 0
+          },
+          "feedback": "The chemical candles hissed with hot oxygen, keeping crew levels stable while allowing batteries to charge. Chemical smoke slightly clouded optical shields.",
+          "tradeoff": "Gained power and oxygen, but compromised external optical shielding."
+        },
+        {
+          "id": "genetic_stress_study",
+          "title": "Sequence Algae DNA Mutation Rates for NASA OSDR",
+          "description": "Sample the stressed algae culture to study how space radiation mutates cellular enzymes, sending data to NASA bio-repositories.",
+          "deltas": {
+            "power": -20,
+            "oxygen": -20,
+            "shielding": 10,
+            "science": 65
+          },
+          "feedback": "Fascinating biological sequencing! OSDR researchers celebrated discovering a radiation-resistant enzyme variant in the Martian culture.",
+          "tradeoff": "Record-setting biological science points, but life support oxygen suffered heavy losses."
+        }
+      ]
+    },
+    {
+      "sol": 10,
+      "title": "Sol 10: Earth Resupply Vessel Arrival & Dust Clearing",
+      "nasa_source": "NASA Artemis & Mars Architecture Team Mission Profiles",
+      "badge": "FINAL MISSION OBJECTIVE",
+      "hazard_type": "resupply_entry",
+      "briefing": "Final Sol of the rotation! The autonomous Ares Resupply Lander has entered the upper Martian atmosphere. To guide it to a pinpoint landing on our beacon pad, Outpost Redshift must maintain high-power radio guidance radar and clear launchpad dust.",
+      "science_fact": "Landing heavy payloads on Mars is known as 'Entry, Descent, and Landing' (EDL)—engineers call it the '7 Minutes of Terror' because everything must happen autonomously without Earth help!",
+      "visual_state": "landing_thrusters",
+      "vocab": [
+        {
+          "term": "EDL",
+          "simple_definition": "Entry, Descent, and Landing—the critical sequence where a spacecraft slows down from 20,000 km/h to land softly on Mars."
+        },
+        {
+          "term": "Radar Beacon",
+          "simple_definition": "A high-powered ground transmitter that talks to an incoming spacecraft to guide it to an exact bullseye touchdown."
+        }
+      ],
+      "choices": [
+        {
+          "id": "full_radar_guidance",
+          "title": "Power Long-Range Precision Landing Radar",
+          "description": "Lock high-power active radar onto the descent capsule to ensure a flawless bullseye landing right beside our habitat.",
+          "deltas": {
+            "power": -25,
+            "oxygen": 10,
+            "shielding": 15,
+            "science": 25
+          },
+          "feedback": "Touchdown confirmation! Ares Lander touched down right on the target pad. Fresh supplies, modular batteries, and spare parts secured!",
+          "tradeoff": "Safe resupply landing achieved with balanced resource expenditure."
+        },
+        {
+          "id": "emergency_boost_shields",
+          "title": "Focus All Energy on Blast Shield Barrier",
+          "description": "Raise heavy hydraulic blast deflectors to protect habitat life-support modules from rocket thruster exhaust grit.",
+          "deltas": {
+            "power": -30,
+            "oxygen": 5,
+            "shielding": 35,
+            "science": 10
+          },
+          "feedback": "The lander rocket plume kicked up supersonic gravel, but the blast shield deflected every rock! The habitat hull is completely unscratched.",
+          "tradeoff": "Absolute hull protection achieved at the cost of high battery power."
+        },
+        {
+          "id": "telemetry_scientific_capture",
+          "title": "Deploy High-Speed Aerodynamic Cameras for NASA",
+          "description": "Record multi-spectral optical telemetry of the supersonic retro-propulsion plume for future human Mars missions.",
+          "deltas": {
+            "power": -20,
+            "oxygen": -15,
+            "shielding": -10,
+            "science": 70
+          },
+          "feedback": "Magnificent supersonic retro-propulsion high-speed footage! NASA EDL engineers praised the dataset as historic for future human landings.",
+          "tradeoff": "Maximum final science score collected while draining final reserve margins."
+        }
+      ]
+    }
+  ]
+}

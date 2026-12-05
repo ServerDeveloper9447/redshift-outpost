@@ -1,0 +1,5 @@
+[gd_resource type="SystemFont" format=3]
+
+[resource]
+font_names = PackedStringArray("Inter", "Red Hat Text", "Roboto", "Liberation Sans", "Segoe UI", "SF Pro Text", "DejaVu Sans", "sans-serif")
+subpixel_positioning = 1
